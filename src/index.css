@@ -215,14 +215,12 @@
 }
 
 @layer utilities {
-  @variants responsive {
-    .masonry {
-      column-gap: 0.1em;
-      column-count: 3;
-    }
-    .break-inside {
-      break-inside: avoid;
-    }
+  .masonry {
+    column-gap: 0.1em;
+    column-count: 3;
+  }
+  .break-inside {
+    break-inside: avoid;
   }
 }
 
