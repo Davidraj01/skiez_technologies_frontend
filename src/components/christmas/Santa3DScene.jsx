@@ -121,32 +121,39 @@ const Santa3DScene = ({
       });
     };
 
-    // Ultra-lightweight damped parallax using GPU translate3d
+    // Demand-driven damped parallax (0% CPU when pointer is idle — eliminates extra rAF loop)
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
     let rafId = 0;
 
+    const tickParallax = () => {
+      const dx = target.x - current.x;
+      const dy = target.y - current.y;
+      if (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002) {
+        current.x += dx * 0.08;
+        current.y += dy * 0.08;
+        stage.style.transform = `translate3d(${(-current.x * 12).toFixed(2)}px, ${(-current.y * 8).toFixed(2)}px, 0)`;
+        rafId = window.requestAnimationFrame(tickParallax);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const scheduleParallax = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(tickParallax);
+    };
+
     const onPointerMove = (e) => {
       target.x = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
       target.y = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+      scheduleParallax();
     };
     const onTouchMove = (e) => {
       if (!e.touches?.[0]) return;
       target.x = (e.touches[0].clientX / Math.max(window.innerWidth, 1) - 0.5) * 1.4;
       target.y = (e.touches[0].clientY / Math.max(window.innerHeight, 1) - 0.5) * 1.4;
+      scheduleParallax();
     };
-
-    const tickParallax = () => {
-      const dx = target.x - current.x;
-      const dy = target.y - current.y;
-      if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) {
-        current.x += dx * 0.06;
-        current.y += dy * 0.06;
-        stage.style.transform = `translate3d(${(-current.x * 14).toFixed(2)}px, ${(-current.y * 9).toFixed(2)}px, 0)`;
-      }
-      rafId = window.requestAnimationFrame(tickParallax);
-    };
-    tickParallax();
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
