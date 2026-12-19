@@ -97,7 +97,12 @@ class ChristmasBgmPlayer {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return false;
     if (!this.ctx || this.ctx.state === "closed") {
-      this.ctx = new AudioCtx();
+      // Request a larger playback buffer so animations never cause audio micro-stutters
+      try {
+        this.ctx = new AudioCtx({ latencyHint: "playback" });
+      } catch {
+        this.ctx = new AudioCtx();
+      }
     }
     return true;
   }
@@ -239,22 +244,22 @@ class ChristmasBgmPlayer {
     const launch = () => {
       if (myId !== this.playId || ctx.state !== "running") return false;
 
-      const startAt = ctx.currentTime + 0.08;
+      const startAt = ctx.currentTime + 0.12;
       const totalSec = BGM_DURATION_MS / 1000;
 
       const master = ctx.createGain();
       const warmth = ctx.createBiquadFilter();
       warmth.type = "lowpass";
-      warmth.frequency.setValueAtTime(3400, startAt);
-      warmth.Q.setValueAtTime(0.4, startAt);
+      warmth.frequency.setValueAtTime(3600, startAt);
+      warmth.Q.setValueAtTime(0.35, startAt);
 
-      // Gentle dynamics compressor keeps audio rich, audible, and clip-free on all speakers
+      // Gentle dynamics compressor keeps audio rich, clear, and clip-free on all speakers
       const limiter = ctx.createDynamicsCompressor();
-      limiter.threshold.setValueAtTime(-10, startAt);
-      limiter.knee.setValueAtTime(14, startAt);
-      limiter.ratio.setValueAtTime(3.5, startAt);
-      limiter.attack.setValueAtTime(0.01, startAt);
-      limiter.release.setValueAtTime(0.18, startAt);
+      limiter.threshold.setValueAtTime(-12, startAt);
+      limiter.knee.setValueAtTime(16, startAt);
+      limiter.ratio.setValueAtTime(3, startAt);
+      limiter.attack.setValueAtTime(0.015, startAt);
+      limiter.release.setValueAtTime(0.22, startAt);
 
       master.connect(warmth);
       warmth.connect(limiter);

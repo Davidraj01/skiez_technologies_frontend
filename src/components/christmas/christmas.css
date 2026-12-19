@@ -225,10 +225,8 @@
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(232, 202, 134, 0.28);
-  background: rgba(7, 20, 40, 0.56);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 8px 32px rgba(2, 6, 23, 0.36);
+  background: rgba(7, 20, 40, 0.72);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.36);
 }
 
 .xmas-brand-dot {
@@ -263,15 +261,13 @@
   padding: 0 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(7, 20, 40, 0.58);
+  background: rgba(7, 20, 40, 0.74);
   color: #f8fbff;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 240ms ease,
     border-color 240ms ease,
@@ -329,16 +325,15 @@
   pointer-events: auto;
   background: linear-gradient(
     180deg,
-    rgba(6, 17, 36, 0.54) 0%,
-    rgba(4, 11, 24, 0.78) 100%
+    rgba(7, 20, 40, 0.78) 0%,
+    rgba(4, 11, 24, 0.9) 100%
   );
-  border: 1px solid rgba(232, 202, 134, 0.3);
+  border: 1px solid rgba(232, 202, 134, 0.32);
   box-shadow:
-    0 28px 80px -20px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+    0 24px 64px -18px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   overflow: hidden;
+  will-change: transform, opacity;
 }
 
 .xmas-greeting-card::before {
@@ -382,17 +377,13 @@
   background: linear-gradient(
     115deg,
     #ffffff 0%,
-    #f5e1ae 36%,
-    #e8ca86 58%,
-    #bae6fd 86%,
-    #ffffff 100%
+    #f5e1ae 40%,
+    #e8ca86 68%,
+    #dceeff 100%
   );
-  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 26px rgba(232, 202, 134, 0.22));
-  animation: xmas-shimmer 7s linear infinite;
 }
 
 .xmas-greeting-message {
