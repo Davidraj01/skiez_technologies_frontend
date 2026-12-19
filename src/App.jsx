@@ -6,6 +6,7 @@ import { Toaster } from "react-hot-toast";
 import { Loader2 } from "lucide-react";
 import { AdminAuthProvider } from "./context/AdminAuthContext";
 import { SeoProvider } from "./lib/seo";
+import { ChristmasProvider } from "./components/christmas/ChristmasProvider";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
 // Lazy load pages
@@ -127,7 +128,9 @@ const SiteLayout = () => {
 export const AppProviders = ({ seoSettings, seoCollector }) => (
   <AdminAuthProvider>
     <SeoProvider initialSettings={seoSettings} collector={seoCollector}>
-      <SiteLayout />
+      <ChristmasProvider>
+        <SiteLayout />
+      </ChristmasProvider>
     </SeoProvider>
   </AdminAuthProvider>
 );
